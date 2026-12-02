@@ -34,3 +34,23 @@
 document.querySelectorAll("footer").forEach((f) => {
   f.innerHTML = f.innerHTML.replace("©", `© ${new Date().getFullYear()}`);
 });
+
+
+// 4) ERICA LIFE AI 비서 (Firebase 설정을 먼저 불러온 뒤 공통 위젯 실행)
+(function () {
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = "css/assistant.css?v=20261202a";
+  document.head.appendChild(css);
+
+  const config = document.createElement("script");
+  config.src = "js/firebase-config.js?v=20261202a";
+  config.onload = () => {
+    const assistant = document.createElement("script");
+    assistant.src = "js/assistant.js?v=20261202a";
+    assistant.defer = true;
+    document.body.appendChild(assistant);
+  };
+  config.onerror = () => console.warn("ERICA LIFE AI: Firebase 설정을 불러오지 못했습니다.");
+  document.body.appendChild(config);
+})();
