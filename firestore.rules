@@ -186,6 +186,17 @@ service cloud.firestore {
           && request.resource.data.lastPreview.size() <= 100
           && (!('lastVisitorAt' in resource.data)
               || resource.data.lastVisitorAt < request.time - duration.value(2, 's')))
+        // 방문자: AI 답변이 저장된 뒤 마지막 질문 시각은 그대로 두고 대화 미리보기만 갱신
+        || (request.auth.uid == ownerUid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'humanMode', 'updatedAt', 'lastPreview'
+          ])
+          && request.resource.data.status in ['ai', 'waiting']
+          && request.resource.data.humanMode is bool
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.lastVisitorAt == resource.data.lastVisitorAt
+          && request.resource.data.lastPreview is string
+          && request.resource.data.lastPreview.size() <= 100)
         // 관리자: 상담 상태 변경
         || (isAdmin()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
