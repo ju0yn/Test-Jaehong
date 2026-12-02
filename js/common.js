@@ -40,14 +40,14 @@ document.querySelectorAll("footer").forEach((f) => {
 (function () {
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "css/assistant.css?v=20261202a";
+  css.href = "css/assistant.css?v=20261202b";
   document.head.appendChild(css);
 
   const config = document.createElement("script");
   config.src = "js/firebase-config.js?v=20261202a";
   config.onload = () => {
     const assistant = document.createElement("script");
-    assistant.src = "js/assistant.js?v=20261202a";
+    assistant.src = "js/assistant.js?v=20261202b";
     assistant.defer = true;
     document.body.appendChild(assistant);
   };
