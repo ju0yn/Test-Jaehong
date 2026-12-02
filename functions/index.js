@@ -33,7 +33,8 @@ exports.askAssistant = onCall({ region: REGION, secrets: [geminiApiKey], maxInst
 
   const conversationRef = db.doc("assistantConversations/" + ownerUid);
   const conversationSnap = await conversationRef.get();
-  const humanMode = conversationSnap.exists && conversationSnap.get("humanMode") === true;
+  const requestHuman = request.data && request.data.requestHuman === true;
+  const humanMode = requestHuman || (conversationSnap.exists && conversationSnap.get("humanMode") === true);
   const lastAt = conversationSnap.exists ? conversationSnap.get("lastVisitorAt") : null;
   if (lastAt && Date.now() - lastAt.toMillis() < 1800) {
     throw new HttpsError("resource-exhausted", "잠깐만 기다렸다가 다시 질문해 주세요.");
