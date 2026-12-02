@@ -63,6 +63,10 @@ Test-Jaehong/
 
 > 공부 기록, 시간표, 성적, 맛집 즐겨찾기, 게임 저장·명예의 전당은 모두 **각자의 브라우저(localStorage)**에 저장돼요. 서버로 전송되지 않아요.
 
+## AI 비서
+
+사이트 오른쪽 아래의 🤖 버튼에서 ERICA LIFE AI 비서를 이용할 수 있어요. AI가 먼저 답하고, 필요한 경우 관리자 상담으로 연결합니다. Firebase Functions와 Gemini API 키 설정 방법은 [`AI_ASSISTANT_SETUP.md`](AI_ASSISTANT_SETUP.md)를 참고하세요. AI 비서 기능은 백엔드 설정과 배포를 마친 뒤 사용할 수 있어요.
+
 ## 직접 수정하기
 
 - **캠퍼스 사진 바꾸기:** `images/main.jpg`를 바꾸면 메인 화면 배경이, `images/campus.jpg`를 바꾸면 캠퍼스 소개 첫 화면이 바뀌어요. (다른 사진을 쓸 때는 저작권과 출처 표시를 확인하세요)
