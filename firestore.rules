@@ -180,6 +180,8 @@ service cloud.firestore {
           ])
           && request.resource.data.status in ['ai', 'waiting']
           && request.resource.data.humanMode is bool
+          && (!resource.data.humanMode || request.resource.data.humanMode == true)
+          && request.resource.data.status == (request.resource.data.humanMode ? 'waiting' : 'ai')
           && request.resource.data.lastVisitorAt == request.time
           && request.resource.data.updatedAt == request.time
           && request.resource.data.lastPreview is string
@@ -193,6 +195,8 @@ service cloud.firestore {
           ])
           && request.resource.data.status in ['ai', 'waiting']
           && request.resource.data.humanMode is bool
+          && (!resource.data.humanMode || request.resource.data.humanMode == true)
+          && request.resource.data.status == (request.resource.data.humanMode ? 'waiting' : 'ai')
           && request.resource.data.updatedAt == request.time
           && request.resource.data.lastVisitorAt == resource.data.lastVisitorAt
           && request.resource.data.lastPreview is string
