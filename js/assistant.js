@@ -65,13 +65,13 @@
       if (!auth.currentUser) await authSdk.signInAnonymously(auth);
       return auth.currentUser;
     }
-    async function sendQuestion(text) {
+    async function sendQuestion(text, requestHuman = false) {
       if (sending || !text.trim()) return;
       sending = true; send.disabled = true; setStatus("답변을 준비하고 있어요…");
       try {
         const current = await ensureAnonymous();
         if (!conversationOwner) { conversationOwner = current.uid; listenConversation(conversationOwner); }
-        const result = await ask({ ownerUid: conversationOwner, text: text.trim() });
+        const result = await ask({ ownerUid: conversationOwner, text: text.trim(), requestHuman });
         setStatus(result.data && result.data.handoff ? "관리자에게 전달했어요. 답변을 기다려 주세요." : "AI가 답변했어요 · 더 궁금한 점을 물어보세요.");
       } catch (error) {
         console.error(error);
@@ -91,12 +91,14 @@
       docs.forEach((item) => {
         const button = document.createElement("button");
         button.className = item.id === selectedOwner ? "selected" : "";
-        button.textContent = (item.status === "waiting" ? "🔔 " : "💬 ") + (item.lastPreview || "새 문의").slice(0,70);
+        const statusLabel = item.status === "waiting" ? "🔔 상담 대기" : item.status === "open" ? "🧑 관리자 상담" : "🤖 AI 대화";
+        button.textContent = statusLabel + " · " + (item.lastPreview || "새 대화").slice(0,58);
         button.addEventListener("click", () => {
           selectedOwner = item.id; listenConversation(item.id);
           setStatus("관리자 상담 중 · 방문자에게 실시간으로 표시됩니다.");
           adminArea.querySelectorAll("button").forEach((b) => b.classList.remove("selected"));
           button.classList.add("selected");
+          if (isAdmin) appendAdminControls();
         });
         adminArea.append(button);
       });
@@ -104,7 +106,7 @@
     }
     function startAdminQueue() {
       if (stopQueue) stopQueue();
-      const q = fs.query(fs.collection(db, "assistantConversations"), fs.where("status", "in", ["waiting", "open"]));
+      const q = fs.query(fs.collection(db, "assistantConversations"), fs.orderBy("updatedAt", "desc"), fs.limit(50));
       stopQueue = fs.onSnapshot(q, renderQueue, (e) => { console.error(e); setStatus("관리자 문의함을 불러오지 못했어요."); });
       adminArea.classList.add("show");
     }
@@ -120,7 +122,7 @@
     });
     $("[data-human]").addEventListener("click", async () => {
       const promptText = "관리자 상담을 요청합니다.";
-      await sendQuestion(promptText);
+      await sendQuestion(promptText, true);
     });
     $("[data-admin-login]").addEventListener("click", async () => {
       try {
@@ -151,15 +153,20 @@
       }
     });
 
-    const oldRenderQueue = renderQueue;
-    renderQueue = function(snap) {
-      oldRenderQueue(snap);
+    function appendAdminControls() {
       if (!isAdmin || !selectedOwner) return;
+      const previous = adminArea.querySelector(".ai-admin-reply");
+      if (previous) previous.remove();
       const controls = document.createElement("div"); controls.className = "ai-admin-reply";
       const field = document.createElement("input"); field.placeholder = "방문자에게 답변하기"; field.maxLength = 2000;
       const sendBtn = document.createElement("button"); sendBtn.type = "button"; sendBtn.dataset.sendAdmin = "1"; sendBtn.textContent = "답변";
       const modeBtn = document.createElement("button"); modeBtn.type = "button"; modeBtn.dataset.aiMode = "1"; modeBtn.textContent = "AI로 전환";
       controls.append(field, sendBtn, modeBtn); adminArea.append(controls);
+    }
+    const oldRenderQueue = renderQueue;
+    renderQueue = function(snap) {
+      oldRenderQueue(snap);
+      appendAdminControls();
     };
 
     authSdk.onAuthStateChanged(auth, async (current) => {
