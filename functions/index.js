@@ -7,7 +7,7 @@ initializeApp();
 const db = getFirestore();
 const geminiApiKey = defineSecret("GEMINI_API_KEY");
 const REGION = "asia-northeast3";
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-3.7-flash";
 
 function isAdmin(uid) {
   return db.doc("admins/" + uid).get().then((snap) => snap.exists);
@@ -82,12 +82,12 @@ AI가 공식 학교 직원인 것처럼 말하지 말고, ERICA LIFE는 학생 �
 - 미니게임: '에리카에서 살아남기' 인생 시뮬레이션, 42개 학과와 280개 이벤트, 자동 모드와 저장.
 - 캠퍼스 소개: ERICA 소개, 학연산 클러스터, 연혁, 단과대학, 오시는 길.
 개인 기록(공부·시간표·성적 등)은 사용자의 브라우저에 저장되며 AI가 접근할 수 없어. `;
-  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${geminiApiKey.value()}`;
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
   let answer;
   try {
     const response = await fetch(apiUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": geminiApiKey.value() },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemInstruction }] },
         contents: history,
