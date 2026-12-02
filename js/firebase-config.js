@@ -20,3 +20,7 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "105753426575",
   appId: "1:105753426575:web:416396f08bcc7c29e7cefa",
 };
+
+// Firebase AI Logic은 App Check(reCAPTCHA v3)로 보호합니다.
+// Firebase 콘솔 > App Check에서 사이트 키를 발급한 뒤 아래에 입력하세요.
+window.ERICA_APPCHECK_SITE_KEY = "";
