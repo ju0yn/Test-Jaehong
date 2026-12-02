@@ -25,7 +25,7 @@ cd ..
 firebase deploy --only functions,firestore:rules
 ```
 
-함수는 `asia-northeast3` (서울) 리전에 배포됩니다. 모델은 Gemini 2.5 Flash를 사용합니다.
+함수는 `asia-northeast3` (서울) 리전에 배포됩니다. 모델은 Gemini 3.7 Flash를 사용합니다.
 
 ## 관리자
 기존 커뮤니티에서 사용하는 것과 동일하게 Firestore의 `admins/{Firebase Auth UID}` 문서가 관리자 권한의 기준입니다. 관리자 계정으로 한 번 로그인한 후 UID를 확인하고 해당 문서를 만들어 주세요. 브라우저가 보내는 관리자 여부는 서버에서 신뢰하지 않습니다.
