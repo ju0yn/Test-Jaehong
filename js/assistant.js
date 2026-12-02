@@ -376,11 +376,18 @@
 
       if (isAdmin) {
         $("[data-admin-queue]").hidden = false;
+        $("[data-admin-login]").hidden = true;
+        $("[data-human]").hidden = true;
+        form.hidden = true;
         setStatus("관리자로 로그인했어요. 문의함에서 방문자에게 답변할 수 있어요.");
       } else {
         if (stopQueue) { stopQueue(); stopQueue = null; }
         adminArea.classList.remove("show");
         selectedOwner = null;
+        $("[data-admin-queue]").hidden = true;
+        $("[data-admin-login]").hidden = false;
+        $("[data-human]").hidden = false;
+        form.hidden = false;
         conversationOwner = current.uid;
         listenConversation(conversationOwner);
         if (aiModel) setStatus("AI 비서가 준비됐어요. 무엇이든 물어보세요!");
