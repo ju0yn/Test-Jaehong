@@ -3,16 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/Test-Jaehong/favicon.svg" type="image/svg+xml">
+  <script>
+    // 저장소 이름이 바뀌어도(Test-Jaehong, Not-Jaehong-But-Jaehong …) 스타일·링크가 깨지지 않게
+    // GitHub Pages 주소의 첫 경로(저장소 이름)를 기준 주소로 써요
+    (function () {
+      var first = location.pathname.split("/")[1];
+      var base = location.hostname.endsWith("github.io") && first ? "/" + first + "/" : "/";
+      document.write('<base href="' + base + '">' +
+        '<link rel="icon" href="favicon.svg" type="image/svg+xml">' +
+        '<link rel="stylesheet" href="css/style.css?v=20261203c">');
+    })();
+  </script>
   <title>길을 잃었어요 | ERICA LIFE</title>
-  <link rel="stylesheet" href="/Test-Jaehong/css/style.css?v=20261203c">
 </head>
 <body>
   <main class="container" style="text-align:center;padding-top:100px">
     <div style="font-size:5rem">🦁❓</div>
     <h1 class="page-title" style="margin-top:12px">404 · 캠퍼스에서 길을 잃었어요</h1>
     <p class="page-sub">찾으시는 페이지가 없어요. 셔틀콕에서 다시 출발해볼까요?</p>
-    <a href="/Test-Jaehong/" class="btn">🏠 메인으로 돌아가기</a>
+    <a href="./" class="btn">🏠 메인으로 돌아가기</a>
   </main>
 </body>
 </html>

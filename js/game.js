@@ -231,9 +231,11 @@ function forcedEvent() {
     if (S.gradType === "master" && S.gradYears >= 2) return masterDoneEvent();
     if (S.gradType === "phd" && S.gradYears >= 5) return phdDoneEvent();
   }
+  // 60살이 넘도록 취업 준비만 하던 인생은 구직을 내려놓고 은퇴해요 (80살에 대기업 신입 합격 같은 일이 없게)
+  if (S.phase === "jobhunt" && S.age >= 60) return retireEvent();
   if (S.phase === "jobhunt" && (Math.random() < 0.75 || !S.seen.jobhunt)) return jobhuntEvent();
   if (S.phase === "startup") {
-    if (S.age >= 70) return retireEvent();
+    if (S.age >= (S.startupRetireAge || 70)) return retireEvent();
     if (Math.random() < 0.6) return startupEvent();
   }
   if (S.phase === "work") {
@@ -398,14 +400,21 @@ function promotionEvent() {
 }
 
 function retireEvent() {
-  return { id: "retire", kind: "milestone", title: "🌅 정년", text: `${S.age}살. 이제 일을 내려놓을 때가 됐다.`, choices: [
+  const hunting = S.phase === "jobhunt";
+  return { id: "retire", kind: "milestone", title: hunting ? "🌅 구직을 내려놓을 때" : "🌅 정년",
+    text: hunting ? `${S.age}살. 이력서를 고쳐 쓰는 것도 이제 그만할 때가 됐다.` : `${S.age}살. 이제 일을 내려놓을 때가 됐다.`, choices: [
     { label: "은퇴한다", ok: { run: () => {
+        S.severance = !!S.job;
         if (S.job) { S.money += Math.round(S.job.salary * S.job.years * 0.08); S.pension = S.job.pension; }
         else S.pension = 1500;
         S.pension += S.extraPension || 0; // 40~50대에 든 연금저축
         S.job = null; S.startup = null; S.phase = "retired";
-      }, fx: { happy: 10 }, msg: () => `은퇴했다. 퇴직금을 받고 연금 생활을 시작한다. (연금 ${won(S.pension)}/년)` } },
-    { label: "5년 더 일한다", show: () => S.age < 75, ok: { run: () => { if (S.job) { S.job.retireAge = S.age + 5; S.job.salary = Math.round(S.job.salary * 0.7); } }, fx: { health: -3 }, msg: "아직은 일하는 게 좋다." } },
+      }, fx: { happy: 10 }, msg: () => `은퇴했다. ${S.severance ? "퇴직금을 받고 " : ""}연금 생활을 시작한다. (연금 ${won(S.pension)}/년)` } },
+    // 회사나 스타트업이 있을 때만 (예전엔 스타트업 대표가 이걸 고르면 아무 일 없이 매년 같은 질문이 나왔어요)
+    { label: "5년 더 일한다", show: () => S.age < 75 && (S.job || S.startup), ok: { run: () => {
+        if (S.job) { S.job.retireAge = S.age + 5; S.job.salary = Math.round(S.job.salary * 0.7); }
+        else S.startupRetireAge = S.age + 5;
+      }, fx: { health: -3 }, msg: "아직은 일하는 게 좋다." } },
   ]};
 }
 
