@@ -981,6 +981,11 @@ ${ericaKB || "(불러오지 못함)"}
     }
   });
   $("[data-admin-login]").addEventListener("click", async () => {
+    // Firebase를 아직 못 불러왔으면(인터넷 끊김·학교 와이파이 차단 등) 오류 대신 안내만
+    if (!auth || !authSdk) {
+      setStatus("아직 서버에 연결되지 않았어요. 인터넷 연결을 확인하고 새로고침해 주세요.");
+      return;
+    }
     try {
       const provider = new authSdk.GoogleAuthProvider();
       await authSdk.signInWithPopup(auth, provider);
@@ -1102,6 +1107,6 @@ ${ericaKB || "(불러오지 못함)"}
     });
   } catch (error) {
     console.error("ERICA LIFE AI assistant init failed", error);
-    setStatus("채팅 초기화에 실패했어요. Firebase 설정을 확인해 주세요.");
+    setStatus("AI 비서에 연결하지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.");
   }
 })();

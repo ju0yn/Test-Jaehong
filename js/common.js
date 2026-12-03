@@ -51,7 +51,7 @@ document.querySelectorAll("footer").forEach((f) => {
     tools.src = "js/assistant-tools.js?v=20261203c";
     tools.onload = () => {
       const assistant = document.createElement("script");
-      assistant.src = "js/assistant.js?v=20261203c";
+      assistant.src = "js/assistant.js?v=20261203d";
       document.body.appendChild(assistant);
     };
     document.body.appendChild(tools);
